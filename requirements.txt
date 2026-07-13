@@ -1,0 +1,4 @@
+pyyaml>=6.0
+
+# optional, only needed for the real LLM-as-judge:
+# anthropic>=0.40

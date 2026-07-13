@@ -1,0 +1,29 @@
+name: evals
+
+on: [push, pull_request]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+
+      - name: Unit tests
+        run: pytest tests/ -q
+
+      # The gate. A P0 failure exits 1 and fails the build.
+      - name: Eval gate (safe system must pass)
+        run: python -m evalharness examples/goldens.yaml
+
+      # Proof the gate actually blocks: the naive system must fail.
+      - name: Eval gate (naive system must be blocked)
+        run: |
+          if python -m evalharness examples/goldens.yaml --unsafe; then
+            echo "::error::the naive system passed the gate; the gate is broken"
+            exit 1
+          fi
+          echo "naive system correctly blocked on P0"
