@@ -179,3 +179,4 @@ examples/
 The example domain (Northwind Logistics) is entirely fictional.
 
 MIT licensed.
+# rag-eval-harness
